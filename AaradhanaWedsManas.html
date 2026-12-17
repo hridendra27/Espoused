@@ -1483,6 +1483,8 @@
 
       let currentPage = 1;
       let isDesktopSpread = window.innerWidth >= 860;
+      let lastPageReturnTimer = null;
+      const LAST_PAGE_RETURN_DELAY = 5000; // Return to cover after 5 seconds
 
       // ==========================================================
       // 0. ONE-TIME AUTO-FLIP SEQUENCE (1st in 5s, rest in 8s)
@@ -1850,6 +1852,14 @@
             dot.classList.add('border-amber-400/30');
           }
         });
+
+        // Automatically return to the cover after the final page is displayed.
+        if (currentPage === TOTAL_PAGES) {
+          lastPageReturnTimer = setTimeout(() => {
+            currentPage = 1;
+            updateBookState(true);
+          }, LAST_PAGE_RETURN_DELAY);
+        }
       }
 
       function goNext(isAuto = false) {
